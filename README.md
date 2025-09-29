@@ -1,74 +1,100 @@
-<p align="center">
-  <a href="https://clerk.com?utm_source=github&utm_medium=clerk_docs" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./public/light-logo.png">
-      <img alt="Clerk Logo for light background" src="./public/dark-logo.png" height="64">
-    </picture>
-  </a>
-  <br />
-</p>
-<div align="center">
-  <h1>
-    Clerk and Next.js App Router Quickstart
-  </h1>
-  <a href="https://www.npmjs.com/package/@clerk/clerk-js">
-    <img alt="Downloads" src="https://img.shields.io/npm/dm/@clerk/clerk-js" />
-  </a>
-  <a href="https://discord.com/invite/b5rXHjAg7A">
-    <img alt="Discord" src="https://img.shields.io/discord/856971667393609759?color=7389D8&label&logo=discord&logoColor=ffffff" />
-  </a>
-  <a href="https://twitter.com/clerkdev">
-    <img alt="Twitter" src="https://img.shields.io/twitter/url.svg?label=%40clerkdev&style=social&url=https%3A%2F%2Ftwitter.com%2Fclerkdev" />
-  </a>
-  <br />
-  <br />
-  <img alt="Clerk Hero Image" src="./public/hero.png">
-</div>
+# Roast & Relish - Premium Coffee E-Commerce Platform
 
-## Introduction
+Welcome to the Roast & Relish e-commerce platform! This is a modern, responsive coffee shop application built with Next.js, Clerk for authentication, and Supabase for database management.
 
-Clerk is a developer-first authentication and user management solution. It provides pre-built React components and hooks for sign-in, sign-up, user profile, and organization management. Clerk is designed to be easy to use and customize, and can be dropped into any React or Next.js application.
+## 🚀 Features
 
-After following the quickstart you'll have learned how to:
+- **Product Catalog**: Browse and search premium coffee products
+- **Shopping Cart**: Add, remove, and update items in your cart
+- **Secure Checkout**: Complete purchases with manual payment verification
+- **User Authentication**: Powered by Clerk (sign up, sign in, profile)
+- **Admin Panel**: Manage products, orders, and customers
+- **Responsive Design**: Works on all device sizes
+- **Modern UI**: Beautiful, intuitive interface
 
-- Install `@clerk/nextjs`
-- Add `clerkMiddleware()`
-- Add `<ClerkProvider />` and Clerk components
-- Create your first user
+## 🛠️ Tech Stack
 
-## Deploy
+- **Frontend**: Next.js 15 (App Router)
+- **UI Framework**: shadcn/ui with Tailwind CSS
+- **Authentication**: Clerk
+- **Database**: Supabase (PostgreSQL)
+- **Styling**: Tailwind CSS with custom components
+- **Type Safety**: TypeScript
 
-Easily deploy the template to Vercel with the button below. You will need to set the required environment variables in the Vercel dashboard.
+## 📁 Project Structure
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fclerk%2Fclerk-nextjs-app-quickstart&env=NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY&envDescription=Clerk%20API%20keys&envLink=https%3A%2F%2Fclerk.com%2Fdocs%2Fquickstart%2Fnextjs&redirect-url=https%3A%2F%2Fclerk.com%2Fdocs%2Fquickstart%2Fnextjs)
-
-## Running the template
-
-```bash
-git clone https://github.com/clerk/clerk-nextjs-app-quickstart
+```
+├── app/                    # Next.js app router pages
+│   ├── (auth)/            # Authentication pages
+│   ├── admin/             # Admin panel pages
+│   ├── products/          # Product pages
+│   ├── cart/              # Shopping cart page
+│   ├── checkout/          # Checkout flow
+│   ├── profile/           # User profile
+│   └── ...                # Other pages
+├── components/            # Reusable React components
+│   ├── ui/               # Base UI components (buttons, cards, etc.)
+│   ├── storefront/       # Storefront-specific components
+│   ├── admin/            # Admin panel components
+│   └── shared/           # Components used across the app
+├── lib/                  # Utility functions and services
+│   ├── api/              # API client and service functions
+│   ├── db/               # Database client and queries
+│   ├── services/         # Business logic services
+│   ├── utils.ts          # General utility functions
+│   └── constants.ts      # App constants
+├── stores/               # Global state stores (e.g. cart)
+├── types/                # TypeScript type definitions
+└── public/               # Static assets
 ```
 
-To run the example locally, you need to:
+## 🏗️ Setup Instructions
 
-1. `npm install` the required dependencies. You may need to use `--force` to handle dependency issues from the React release candidate.
-1. `npm run dev` to launch the development server.
-1. Select the "Sign in" button in the top-right corner of the app's homepage.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd clerk-nextjs-app-quickstart
+   ```
 
-## Learn more
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-To learn more about Clerk and Next.js, check out the following resources:
+3. **Set up environment variables**
+   Create a `.env.local` file in the root directory with:
+   ```env
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
+   CLERK_SECRET_KEY=<your_clerk_secret_key>
+   NEXT_PUBLIC_SUPABASE_URL=<your_supabase_url>
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<your_supabase_anon_key>
+   ```
 
-- [Quickstart: Get started with Next.js and Clerk](https://clerk.com/docs/quickstarts/nextjs?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=clerk-nextjs-app-quickstart)
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+   
+   Your app will be available at http://localhost:3000
 
-- [Clerk Documentation](https://clerk.com/docs?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=clerk-nextjs-app-quickstart)
-- [Next.js Documentation](https://nextjs.org/docs)
+## 🧪 Running Tests
 
-## Found an issue or want to leave feedback
+```bash
+npm run test
+```
 
-Feel free to create a support thread on our [Discord](https://clerk.com/discord). Our support team will be happy to assist you in the `#support` channel.
+## 🚀 Deployment
 
-## Connect with us
+This app is ready for deployment on Vercel, Netlify, or any Node.js hosting platform.
 
-You can discuss ideas, ask questions, and meet others from the community in our [Discord](https://discord.com/invite/b5rXHjAg7A).
+## 🤝 Contributing
 
-If you prefer, you can also find support through our [Twitter](https://twitter.com/ClerkDev), or you can [email](mailto:support@clerk.dev) us!
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for more details.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📞 Support
+
+For support, please contact [support@roastandrelish.com](mailto:support@roastandrelish.com) or open an issue on GitHub.
